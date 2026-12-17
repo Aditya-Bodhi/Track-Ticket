@@ -1,0 +1,6 @@
+S. No,Station Name,Station Code,Arrives,Departs,Halt Time,Distance,Avg. Delay,Day
+1,Pune Junction,PUNE,Start,17:50:00,-,0.0 km,-,1
+2,Lonavala,LNL,18:38:00,18:40:00,2m,64.0 km,03 Min,1
+3,Thane,TNA,20:19:00,20:20:00,1m,159.0 km,13 Min,1
+4,Dadar,DR,20:38:00,20:40:00,2m,183.0 km,08 Min,1
+5,Chhatrapati Shivaji Maharaj Terminus,CSMT,21:15:00,End,-,192.0 km,10 Min,1

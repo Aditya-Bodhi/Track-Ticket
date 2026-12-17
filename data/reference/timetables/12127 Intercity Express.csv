@@ -1,0 +1,7 @@
+Station Name,Station Code,Arrives,Departs,Halt Time,Distance,Avg. Delay,Day
+Chhatrapati Shivaji Maharaj Terminus,CSMT,Start,06:40,-,0.0 km,-,1
+Dadar,DR,06:46,06:48,2m,9.0 km,06 Min,1
+Thane,TNA,07:08,07:10,2m,34.0 km,05 Min,1
+Lonavala,LNL,08:48,08:50,2m,128.0 km,20 Min,1
+Shivajinagar,SVJR,09:39,09:40,1m,190.0 km,17 Min,1
+Pune Junction,PUNE,10:00,End,-,192.0 km,10 Min,1

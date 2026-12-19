@@ -1,1 +1,33 @@
 train_number,position,coach_label,coach_type
+11007,1,EOG,End-On Generation
+11007,2,GS,General
+11007,3,GS,General
+11007,4,GS,General
+11007,5,GS,General
+11007,6,GS,General
+11007,7,C3,AC Chair Car
+11007,8,C2,AC Chair Car
+11007,9,C1,AC Chair Car
+11007,10,D5,Chair Car
+11007,11,D4,Chair Car
+11007,12,D3,Chair Car
+11007,13,D2,Chair Car
+11007,14,D1,Chair Car
+11007,15,SLR,Parcel
+11007,16,EV1,Vistadome
+11008,1,EV1,Vistadome
+11008,2,SLR,Parcel
+11008,3,C1,AC Chair Car
+11008,4,C2,AC Chair Car
+11008,5,C3,AC Chair Car
+11008,6,D1,Chair Car
+11008,7,D2,Chair Car
+11008,8,D3,Chair Car
+11008,9,D4,Chair Car
+11008,10,D5,Chair Car
+11008,11,GS,General
+11008,12,GS,General
+11008,13,GS,General
+11008,14,GS,General
+11008,15,GS,General
+11008,16,EOG,End-On Generation

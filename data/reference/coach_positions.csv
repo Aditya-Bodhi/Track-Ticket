@@ -93,3 +93,33 @@ train_number,position,coach_label,coach_type
 12124,14,D8,Chair Car
 12124,15,SLR,Seating-cum-Luggage
 12124,16,EV1,Vistadome
+12125,1,EOG,End-On Generation
+12125,2,D1,Chair Car
+12125,3,D2,Chair Car
+12125,4,D3,Chair Car
+12125,5,D4,Chair Car
+12125,6,D5,Chair Car
+12125,7,D6,Chair Car
+12125,8,GS,General
+12125,9,C1,AC Chair Car
+12125,10,GS,General
+12125,11,GS,General
+12125,12,GS,General
+12125,13,GS,General
+12125,14,SLR,Seating-Cum-Luggage
+12125,15,EV1,Vistadome
+12126,1,EV1,Vistadome
+12126,2,SLR,Seating-Cum-Luggage
+12126,3,GS,General
+12126,4,GS,General
+12126,5,GS,General
+12126,6,GS,General
+12126,7,C1,AC Chair Car
+12126,8,GS,General
+12126,9,D6,Chair Car
+12126,10,D5,Chair Car
+12126,11,D4,Chair Car
+12126,12,D3,Chair Car
+12126,13,D2,Chair Car
+12126,14,D1,Chair Car
+12126,15,EOG,End-On Generation

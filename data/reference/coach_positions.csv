@@ -13,10 +13,10 @@ train_number,position,coach_label,coach_type
 11007,12,D3,Chair Car
 11007,13,D2,Chair Car
 11007,14,D1,Chair Car
-11007,15,SLR,Parcel
+11007,15,SLR,Seating-cum-Luggage
 11007,16,EV1,Vistadome
 11008,1,EV1,Vistadome
-11008,2,SLR,Parcel
+11008,2,SLR,Seating-cum-Luggage
 11008,3,C1,AC Chair Car
 11008,4,C2,AC Chair Car
 11008,5,C3,AC Chair Car
@@ -31,3 +31,33 @@ train_number,position,coach_label,coach_type
 11008,14,GS,General
 11008,15,GS,General
 11008,16,EOG,End-On Generation
+11009,1,SLR,Seating-cum-Luggage
+11009,2,D12,Chair Car
+11009,3,D11,Chair Car
+11009,4,D10,Chair Car
+11009,5,D9,Chair Car
+11009,6,D8,Chair Car
+11009,7,C1,AC Chair Car
+11009,8,D7,Chair Car
+11009,9,D6,Chair Car
+11009,10,D5,Chair Car
+11009,11,D4,Chair Car
+11009,12,D3,Chair Car
+11009,13,D2,Chair Car
+11009,14,D1,Chair Car
+11009,15,EOG,End-On Generation
+11010,1,EOG,End-On Generation
+11010,2,D1,Chair Car
+11010,3,D2,Chair Car
+11010,4,D3,Chair Car
+11010,5,D4,Chair Car
+11010,6,D5,Chair Car
+11010,7,D6,Chair Car
+11010,8,D7,Chair Car
+11010,9,C1,AC Chair Car
+11010,10,D8,Chair Car
+11010,11,D9,Chair Car
+11010,12,D10,Chair Car
+11010,13,D11,Chair Car
+11010,14,D12,Chair Car
+11010,15,SLR,Seating-cum-Luggage

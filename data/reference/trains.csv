@@ -1,1 +1,13 @@
 train_number,train_name,direction,paired_train_number
+11007,Deccan Express,DOWN,11008
+11008,Deccan Express,UP,11007
+11009,Sinhagad Express,DOWN,11010
+11010,Sinhagad Express,UP,11009
+12123,Deccan Queen,DOWN,12124
+12124,Deccan Queen,UP,12123
+12125,Pragati Express,DOWN,12126
+12126,Pragati Express,UP,12125
+12127,Intercity Express,DOWN,12128
+12128,Intercity Express,UP,12127
+22105,Indrayani Express,DOWN,22106
+22106,Indrayani Express,UP,22105

@@ -155,3 +155,35 @@ train_number,position,coach_label,coach_type
 12128,14,D11,Chair Car
 12128,15,D12,Chair Car
 12128,16,EOG,End-On Generation
+22105,1,EOG,End-On Generation
+22105,2,GS,General
+22105,3,GS,General
+22105,4,GS,General
+22105,5,GS,General
+22105,6,GS,General
+22105,7,D7,Chair Car
+22105,8,C2,AC Chair Car
+22105,9,C1,AC Chair Car
+22105,10,D6,Chair Car
+22105,11,D5,Chair Car
+22105,12,D4,Chair Car
+22105,13,D3,Chair Car
+22105,14,D2,Chair Car
+22105,15,D1,Chair Car
+22105,16,SLR,Seating-Cum-Luggage
+22106,1,SLR,Seating-Cum-Luggage
+22106,2,D1,Chair Car
+22106,3,D2,Chair Car
+22106,4,D3,Chair Car
+22106,5,D4,Chair Car
+22106,6,D5,Chair Car
+22106,7,D6,Chair Car
+22106,8,C1,AC Chair Car
+22106,9,C2,AC Chair Car
+22106,10,D7,Chair Car
+22106,11,GS,General
+22106,12,GS,General
+22106,13,GS,General
+22106,14,GS,General
+22106,15,GS,General
+22106,16,EOG,End-On Generation

@@ -8,3 +8,7 @@
 12124 Deccan Queen.csv - Time table for Deccan Queen (UP) from PUNE to CSMT.
 12125 Pragati Express.csv - Time table for Pragati Express (DOWN) from CSMT to PUNE.
 12126 Pragati Express.csv - Time table for Pragati Express (UP) from PUNE to CSMT.
+12127 Intercity Express.csv - Time table for Intercity Express (DOWN) from CSMT to PUNE.
+12128 Intercity Express.csv - Time table for Intercity Express (UP) from PUNE to CSMT.
+22105 Indrayani Express.csv - Time table for Indrayani Express (DOWN) from CSMT to PUNE.
+22106 Indrayani Express.csv - Time table for Indrayani Express (UP) from PUNE to CSMT.

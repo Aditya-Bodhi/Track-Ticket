@@ -1,107 +1,241 @@
 coach_type,seat_number,seat_position
 Chair Car,1,WINDOW
 Chair Car,2,MIDDLE
-Chair Car,3,ASILE
+Chair Car,3,AISLE
 Chair Car,4,MIDDLE
 Chair Car,5,WINDOW
 Chair Car,6,WINDOW
 Chair Car,7,MIDDLE
-Chair Car,8,ASILE
-Chair Car,9,ASILE
+Chair Car,8,AISLE
+Chair Car,9,AISLE
 Chair Car,10,MIDDLE
 Chair Car,11,WINDOW
 Chair Car,12,WINDOW
 Chair Car,13,MIDDLE
-Chair Car,14,ASILE
-Chair Car,15,ASILE
+Chair Car,14,AISLE
+Chair Car,15,AISLE
 Chair Car,16,MIDDLE
 Chair Car,17,WINDOW
 Chair Car,18,WINDOW
 Chair Car,19,MIDDLE
-Chair Car,20,ASILE
-Chair Car,21,ASILE
+Chair Car,20,AISLE
+Chair Car,21,AISLE
 Chair Car,22,MIDDLE
 Chair Car,23,WINDOW
 Chair Car,24,WINDOW
 Chair Car,25,MIDDLE
-Chair Car,26,ASILE
-Chair Car,27,ASILE
+Chair Car,26,AISLE
+Chair Car,27,AISLE
 Chair Car,28,MIDDLE
 Chair Car,29,WINDOW
 Chair Car,30,WINDOW
 Chair Car,31,MIDDLE
-Chair Car,32,ASILE
-Chair Car,33,ASILE
+Chair Car,32,AISLE
+Chair Car,33,AISLE
 Chair Car,34,MIDDLE
 Chair Car,35,WINDOW
 Chair Car,36,WINDOW
 Chair Car,37,MIDDLE
-Chair Car,38,ASILE
-Chair Car,39,ASILE
+Chair Car,38,AISLE
+Chair Car,39,AISLE
 Chair Car,40,MIDDLE
 Chair Car,41,WINDOW
 Chair Car,42,WINDOW
 Chair Car,43,MIDDLE
-Chair Car,44,ASILE
-Chair Car,45,ASILE
+Chair Car,44,AISLE
+Chair Car,45,AISLE
 Chair Car,46,MIDDLE
 Chair Car,47,WINDOW
 Chair Car,48,WINDOW
 Chair Car,49,MIDDLE
-Chair Car,50,ASILE
-Chair Car,51,ASILE
+Chair Car,50,AISLE
+Chair Car,51,AISLE
 Chair Car,52,MIDDLE
 Chair Car,53,WINDOW
 Chair Car,54,WINDOW
 Chair Car,55,MIDDLE
-Chair Car,56,ASILE
-Chair Car,57,ASILE
+Chair Car,56,AISLE
+Chair Car,57,AISLE
 Chair Car,58,MIDDLE
 Chair Car,59,WINDOW
 Chair Car,60,WINDOW
 Chair Car,61,MIDDLE
-Chair Car,62,ASILE
-Chair Car,63,ASILE
+Chair Car,62,AISLE
+Chair Car,63,AISLE
 Chair Car,64,MIDDLE
 Chair Car,65,WINDOW
 Chair Car,66,WINDOW
 Chair Car,67,MIDDLE
-Chair Car,68,ASILE
-Chair Car,69,ASILE
+Chair Car,68,AISLE
+Chair Car,69,AISLE
 Chair Car,70,MIDDLE
 Chair Car,71,WINDOW
 Chair Car,72,WINDOW
 Chair Car,73,MIDDLE
-Chair Car,74,ASILE
-Chair Car,75,ASILE
+Chair Car,74,AISLE
+Chair Car,75,AISLE
 Chair Car,76,MIDDLE
 Chair Car,77,WINDOW
 Chair Car,78,WINDOW
 Chair Car,79,MIDDLE
-Chair Car,80,ASILE
-Chair Car,81,ASILE
+Chair Car,80,AISLE
+Chair Car,81,AISLE
 Chair Car,82,MIDDLE
 Chair Car,83,WINDOW
 Chair Car,84,WINDOW
 Chair Car,85,MIDDLE
-Chair Car,86,ASILE
-Chair Car,87,ASILE
+Chair Car,86,AISLE
+Chair Car,87,AISLE
 Chair Car,88,MIDDLE
 Chair Car,89,WINDOW
 Chair Car,90,WINDOW
 Chair Car,91,MIDDLE
-Chair Car,92,ASILE
-Chair Car,93,ASILE
+Chair Car,92,AISLE
+Chair Car,93,AISLE
 Chair Car,94,MIDDLE
 Chair Car,95,WINDOW
 Chair Car,96,WINDOW
 Chair Car,97,MIDDLE
-Chair Car,98,ASILE
-Chair Car,99,ASILE
+Chair Car,98,AISLE
+Chair Car,99,AISLE
 Chair Car,100,MIDDLE
 Chair Car,101,WINDOW
 Chair Car,102,WINDOW
 Chair Car,103,MIDDLE
-Chair Car,104,ASILE
+Chair Car,104,AISLE
 Chair Car,105,MIDDLE
 Chair Car,106,WINDOW
+AC Chair Car,1,WINDOW
+AC Chair Car,2,MIDDLE
+AC Chair Car,3,AISLE
+AC Chair Car,4,WINDOW
+AC Chair Car,5,WINDOW
+AC Chair Car,6,MIDDLE
+AC Chair Car,7,AISLE
+AC Chair Car,8,AISLE
+AC Chair Car,9,WINDOW
+AC Chair Car,10,WINDOW
+AC Chair Car,11,MIDDLE
+AC Chair Car,12,AISLE
+AC Chair Car,13,AISLE
+AC Chair Car,14,WINDOW
+AC Chair Car,15,WINDOW
+AC Chair Car,16,MIDDLE
+AC Chair Car,17,AISLE
+AC Chair Car,18,AISLE
+AC Chair Car,19,WINDOW
+AC Chair Car,20,WINDOW
+AC Chair Car,21,MIDDLE
+AC Chair Car,22,AISLE
+AC Chair Car,23,AISLE
+AC Chair Car,24,WINDOW
+AC Chair Car,25,WINDOW
+AC Chair Car,26,MIDDLE
+AC Chair Car,27,AISLE
+AC Chair Car,28,AISLE
+AC Chair Car,29,WINDOW
+AC Chair Car,30,WINDOW
+AC Chair Car,31,MIDDLE
+AC Chair Car,32,AISLE
+AC Chair Car,33,AISLE
+AC Chair Car,34,WINDOW
+AC Chair Car,35,WINDOW
+AC Chair Car,36,MIDDLE
+AC Chair Car,37,AISLE
+AC Chair Car,38,AISLE
+AC Chair Car,39,WINDOW
+AC Chair Car,40,WINDOW
+AC Chair Car,41,MIDDLE
+AC Chair Car,42,AISLE
+AC Chair Car,43,AISLE
+AC Chair Car,44,WINDOW
+AC Chair Car,45,WINDOW
+AC Chair Car,46,MIDDLE
+AC Chair Car,47,AISLE
+AC Chair Car,48,AISLE
+AC Chair Car,49,WINDOW
+AC Chair Car,50,WINDOW
+AC Chair Car,51,MIDDLE
+AC Chair Car,52,AISLE
+AC Chair Car,53,AISLE
+AC Chair Car,54,WINDOW
+AC Chair Car,55,WINDOW
+AC Chair Car,56,MIDDLE
+AC Chair Car,57,AISLE
+AC Chair Car,58,AISLE
+AC Chair Car,59,WINDOW
+AC Chair Car,60,WINDOW
+AC Chair Car,61,MIDDLE
+AC Chair Car,62,AISLE
+AC Chair Car,63,AISLE
+AC Chair Car,64,WINDOW
+AC Chair Car,65,WINDOW
+AC Chair Car,66,MIDDLE
+AC Chair Car,67,AISLE
+AC Chair Car,68,AISLE
+AC Chair Car,69,WINDOW
+AC Chair Car,70,WINDOW
+AC Chair Car,71,MIDDLE
+AC Chair Car,72,AISLE
+AC Chair Car,73,AISLE
+AC Chair Car,74,WINDOW
+AC Chair Car,75,WINDOW
+AC Chair Car,76,MIDDLE
+AC Chair Car,77,AISLE
+AC Chair Car,78,WINDOW
+Vistadome,1,WINDOW
+Vistadome,2,AISLE
+Vistadome,3,AISLE
+Vistadome,4,WINDOW
+Vistadome,5,WINDOW
+Vistadome,6,AISLE
+Vistadome,7,AISLE
+Vistadome,8,WINDOW
+Vistadome,9,WINDOW
+Vistadome,10,AISLE
+Vistadome,11,AISLE
+Vistadome,12,WINDOW
+Vistadome,13,WINDOW
+Vistadome,14,AISLE
+Vistadome,15,AISLE
+Vistadome,16,WINDOW
+Vistadome,17,WINDOW
+Vistadome,18,AISLE
+Vistadome,19,AISLE
+Vistadome,20,WINDOW
+Vistadome,21,WINDOW
+Vistadome,22,AISLE
+Vistadome,23,AISLE
+Vistadome,24,WINDOW
+Vistadome,25,WINDOW
+Vistadome,26,AISLE
+Vistadome,27,AISLE
+Vistadome,28,WINDOW
+Vistadome,29,WINDOW
+Vistadome,30,AISLE
+Vistadome,31,AISLE
+Vistadome,32,WINDOW
+Vistadome,33,WINDOW
+Vistadome,34,AISLE
+Vistadome,35,AISLE
+Vistadome,36,WINDOW
+Vistadome,37,WINDOW
+Vistadome,38,AISLE
+Vistadome,39,AISLE
+Vistadome,40,WINDOW
+Vistadome,41,WINDOW
+Vistadome,42,AISLE
+Vistadome,43,AISLE
+Vistadome,44,WINDOW
+Vistadome,45,WINDOW
+Vistadome,46,AISLE
+Vistadome,47,AISLE
+Vistadome,48,WINDOW
+Vistadome,49,WINDOW
+Vistadome,50,AISLE
+Vistadome,51,AISLE
+Vistadome,52,WINDOW
+Vistadome,53,WINDOW
+Vistadome,54,AISLE
+Vistadome,55,AISLE
+Vistadome,56,WINDOW 

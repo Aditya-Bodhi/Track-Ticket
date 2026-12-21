@@ -1,6 +1,6 @@
 coach_type,description,seats_per_coach,bookable
 General,Unreserved seating class,108,true
-Chair Car,non-AC reserved seating class,73,true
+Chair Car,non-AC reserved seating class,106,true
 AC Chair Car, AC reserved seating class,73,true
 Vistadome,Premium AC reserved seating class,56,true
 Seating-cum-Luggage,Unreserved seating and luggage compartment,30,false

@@ -11,3 +11,16 @@ CREATE TABLE IF NOT EXISTS reference.stations (
     station_code TEXT PRIMARY KEY,
     station_name TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS reference.train_stops (
+    train_number   TEXT NOT NULL REFERENCES reference.trains (train_number),
+    stop_sequence  INTEGER NOT NULL,
+    station_code   TEXT NOT NULL REFERENCES reference.stations (station_code),
+    arrival_time   TIME,
+    departure_time TIME,
+    day_offset     INTEGER NOT NULL DEFAULT 0,
+    distance_km    NUMERIC(6,1) NOT NULL,
+    avg_delay_min  INTEGER,
+    PRIMARY KEY (train_number, stop_sequence),
+    UNIQUE (train_number, station_code)
+);

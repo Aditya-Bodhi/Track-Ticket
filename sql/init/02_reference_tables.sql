@@ -24,3 +24,10 @@ CREATE TABLE IF NOT EXISTS reference.train_stops (
     PRIMARY KEY (train_number, stop_sequence),
     UNIQUE (train_number, station_code)
 );
+
+CREATE TABLE IF NOT EXISTS reference.coach_types (
+    coach_type      TEXT PRIMARY KEY,
+    description     TEXT,
+    seats_per_coach INTEGER NOT NULL,
+    bookable        BOOLEAN NOT NULL
+);

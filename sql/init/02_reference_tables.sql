@@ -6,3 +6,8 @@ CREATE TABLE IF NOT EXISTS reference.trains (
     direction           TEXT NOT NULL CHECK (direction IN ('DOWN', 'UP')),
     paired_train_number TEXT
 );
+
+CREATE TABLE IF NOT EXISTS reference.stations (
+    station_code TEXT PRIMARY KEY,
+    station_name TEXT NOT NULL
+);

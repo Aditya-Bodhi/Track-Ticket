@@ -46,3 +46,9 @@ CREATE TABLE IF NOT EXISTS reference.seats (
     seat_position TEXT    NOT NULL CHECK (seat_position IN ('WINDOW', 'MIDDLE', 'AISLE')),
     PRIMARY KEY (coach_type, seat_number)
 );
+
+CREATE TABLE IF NOT EXISTS reference.station_aliases (
+    alias        TEXT PRIMARY KEY,
+    station_code TEXT NOT NULL REFERENCES reference.stations (station_code)
+);
+

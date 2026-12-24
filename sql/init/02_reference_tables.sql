@@ -31,3 +31,11 @@ CREATE TABLE IF NOT EXISTS reference.coach_types (
     seats_per_coach INTEGER NOT NULL,
     bookable        BOOLEAN NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS reference.coach_positions (
+    train_number TEXT    NOT NULL REFERENCES reference.trains (train_number),
+    position     INTEGER NOT NULL,
+    coach_label  TEXT    NOT NULL,
+    coach_type   TEXT    NOT NULL REFERENCES reference.coach_types (coach_type),
+    PRIMARY KEY (train_number, position)
+);

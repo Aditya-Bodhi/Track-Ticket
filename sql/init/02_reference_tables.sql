@@ -39,3 +39,10 @@ CREATE TABLE IF NOT EXISTS reference.coach_positions (
     coach_type   TEXT    NOT NULL REFERENCES reference.coach_types (coach_type),
     PRIMARY KEY (train_number, position)
 );
+
+CREATE TABLE IF NOT EXISTS reference.seats (
+    coach_type    TEXT    NOT NULL REFERENCES reference.coach_types (coach_type),
+    seat_number   INTEGER NOT NULL,
+    seat_position TEXT    NOT NULL CHECK (seat_position IN ('WINDOW', 'MIDDLE', 'AISLE')),
+    PRIMARY KEY (coach_type, seat_number)
+);

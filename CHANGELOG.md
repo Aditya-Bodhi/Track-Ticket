@@ -13,6 +13,11 @@
 - `sql/init/02_reference_tables.sql`: seven reference tables with keys and constraints
 - Python loader scripts in `loader/` that fill the reference tables from the CSVs, including cleaning of the timetables (Start/End, units, two time formats)
 - `requirements.txt` for the loader
+- README with project description, current status and local run instructions
+- `sql/init/03_raw_tables.sql`: `raw.bookings` table (all text columns, with batch id and ingestion time)
+- `generator/reference_data.py`: reads stops, bookable coaches and seats from the reference tables
+- `generator/bookings.py`: booking generator with a seat-overlap rule, passenger cancellations (about 10%) and very rare train cancellations, checked by an independent overlap test
+- Notes on the booking simulation and its simplifications in `docs/data_notes.md`
 
 ### Fixed
 - Spelling of Kalyan Junction in two timetable CSVs

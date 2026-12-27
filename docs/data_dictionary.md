@@ -88,3 +88,35 @@ Data exactly as the generator writes it, with problems included. Every data colu
 | `ingested_at` | timestamptz | When the row was loaded |
 
 Schemas `staging`, `marts`, `quarantine` and `quality` exist but have no tables yet.
+
+## Schema `quality`
+
+### `quality.clean_bookings`
+The correct version of every generated booking, with proper types. The pipeline's output is compared against this table.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `batch_id` | text | Generator run that produced the row |
+| `pnr` | text | Booking reference (with `batch_id`, the primary key) |
+| `train_number` | text | Train |
+| `journey_date` | date | Date of the journey |
+| `boarding_station` | text | Station code where the passenger gets on |
+| `destination_station` | text | Station code where the passenger gets off |
+| `coach` | text | Coach label |
+| `seat` | integer | Seat number |
+| `fare` | numeric(8,2) | Fare in rupees (invented) |
+| `status` | text | `CONFIRMED`, `CANCELLED` or `TRAIN_CANCELLED` |
+| `booked_at` | timestamp | When the booking was made |
+| `cancelled_at` | timestamp, optional | When it was cancelled |
+
+### `quality.injection_log`
+One row for every problem the generator injected on purpose.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `log_id` | bigint, primary key | Row identifier |
+| `batch_id` | text | Generator run |
+| `pnr` | text | The booking that was damaged |
+| `problem_type` | text | `station_name_variant`, `mixed_time_format`, `coach_label_variant` or `duplicate_row` |
+| `detail` | text | What changed, for example `coach: D1 -> D-1` |
+| `logged_at` | timestamptz | When the row was logged |

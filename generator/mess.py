@@ -43,10 +43,9 @@ def inject_mixed_formats(rows, rng, rate, log):
     for row in rows:
         if rng.random() >= rate:
             continue
-        field = rng.choice(["booked_at", "cancelled_at", "journey_date"])
+        fields = [f for f in ("booked_at", "cancelled_at", "journey_date") if row[f]]
+        field = rng.choice(fields)
         value = row[field]
-        if not value:
-            continue
         if field == "journey_date":
             parsed = datetime.strptime(value, "%Y-%m-%d")
             new_value = parsed.strftime(rng.choice(DATE_FORMATS))

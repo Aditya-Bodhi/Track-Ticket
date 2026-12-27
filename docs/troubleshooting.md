@@ -1,0 +1,49 @@
+# Troubleshooting
+
+Problems met while building Track Ticket, and what fixed them.
+
+## `docker compose up -d` hangs on "Creating"
+
+**Symptom:** the image downloads and the network and volume are created, but `Container ... Creating` keeps counting up and never finishes.
+
+**Cause (most likely):** the line `./sql/init:/docker-entrypoint-initdb.d` in `docker-compose.yml`. It shares a folder from a Windows path (with spaces in it) with the container. Commenting that line out made the container start in under a second. I found this by testing, and did not confirm why it hangs.
+
+**Fix:** keep the mount disabled while the project is on Windows, and load the SQL files by hand:
+
+```powershell
+Get-Content sql\init\01_create_schemas.sql | docker compose exec -T postgres psql -U track_ticket -d track_ticket
+```
+
+Re-enable the mount after moving the project into the Linux filesystem (Ubuntu on WSL).
+
+## Disk space disappeared after a failed Docker start
+
+**Symptom:** free space on C: dropped by several GB, even though `docker system df` showed everything at 0 B.
+
+**Cause:** Docker Desktop keeps its data in one virtual disk file that grows but does not shrink by itself.
+
+**Fix:** close Docker Desktop, shut Windows down fully and start it again. The space came back after that.
+
+## `Connection refused` on port 5433
+
+**Symptom:** a Python script fails with `connection to server at "127.0.0.1", port 5433 failed: Connection refused`.
+
+**Cause:** the database container is stopped (for example after `docker compose stop` or a restart).
+
+**Fix:** open Docker Desktop, then run `docker compose up -d` and check with `docker compose ps`.
+
+## `CRLF will be replaced by LF` warning on `git add`
+
+**Symptom:** Git prints this warning for files created on Windows.
+
+**Cause:** `.gitattributes` stores files with LF line endings, and the file on disk has CRLF.
+
+**Fix:** it is only a warning and the files are stored correctly. To avoid it, set VS Code's `files.eol` to `\n`.
+
+## `raw.bookings` is not empty before a test run
+
+**Fix:** empty the tables before generating a fresh batch, because each run starts with empty seats and could otherwise create clashes with an earlier batch:
+
+```powershell
+docker compose exec postgres psql -U track_ticket -d track_ticket -c "TRUNCATE raw.bookings, quality.clean_bookings, quality.injection_log;"
+```

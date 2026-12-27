@@ -1,10 +1,16 @@
-# Problem injectors. Each one damages some rows and writes what it did to a log.
+import re
+from datetime import datetime
 
 # Share of rows hit by each problem. Change a number here to change the mess level.
 RATES = {
     "station_name_variant": 0.05,
+    "mixed_time_format": 0.08,
+    "coach_label_variant": 0.04,
     "duplicate_row": 0.03,
 }
+
+TIMESTAMP_FORMATS = ["%Y-%m-%dT%H:%M", "%d/%m/%Y %H:%M", "%d-%m-%Y %H:%M", "%d %b %Y %I:%M %p"]
+DATE_FORMATS = ["%d-%m-%Y", "%d/%m/%Y", "%d %b %Y"]
 
 
 def load_aliases(conn):
@@ -32,6 +38,46 @@ def inject_station_variants(rows, rng, aliases, rate, log):
         row[field] = new_name
 
 
+def inject_mixed_formats(rows, rng, rate, log):
+    """Rewrite a date or timestamp in a different format."""
+    for row in rows:
+        if rng.random() >= rate:
+            continue
+        field = rng.choice(["booked_at", "cancelled_at", "journey_date"])
+        value = row[field]
+        if not value:
+            continue
+        if field == "journey_date":
+            parsed = datetime.strptime(value, "%Y-%m-%d")
+            new_value = parsed.strftime(rng.choice(DATE_FORMATS))
+        else:
+            parsed = datetime.strptime(value, "%Y-%m-%d %H:%M")
+            new_value = parsed.strftime(rng.choice(TIMESTAMP_FORMATS))
+        log.append((row["pnr"], "mixed_time_format", f"{field}: {value} -> {new_value}"))
+        row[field] = new_value
+
+
+def inject_coach_variants(rows, rng, rate, log):
+    """Write a coach label such as D1 as D-1, D 1, d1 or D01."""
+    for row in rows:
+        if rng.random() >= rate:
+            continue
+        match = re.fullmatch(r"([A-Z]+)(\d+)", row["coach"])
+        if not match:
+            continue
+        letters, number = match.groups()
+        new_label = rng.choice([
+            f"{letters}-{number}",
+            f"{letters} {number}",
+            f"{letters.lower()}{number}",
+            f"{letters}{int(number):02d}",
+        ])
+        if new_label == row["coach"]:
+            continue
+        log.append((row["pnr"], "coach_label_variant", f"coach: {row['coach']} -> {new_label}"))
+        row["coach"] = new_label
+
+
 def inject_duplicates(rows, rng, rate, log):
     """Insert an exact copy of some rows at a random position."""
     result = list(rows)
@@ -47,5 +93,7 @@ def inject_all(rows, rng, aliases):
     log = []
     rows = [dict(r) for r in rows]
     inject_station_variants(rows, rng, aliases, RATES["station_name_variant"], log)
-    rows = inject_duplicates(rows, rng, RATES["duplicate_row"], log)
+    inject_mixed_formats(rows, rng, RATES["mixed_time_format"], log)
+    inject_coach_variants(rows, rng, RATES["coach_label_variant"], log)
+    rows = inject_duplicates(rows, rng, RATES["duplicate_row"], log)  # last, so copies carry the damage
     return rows, log

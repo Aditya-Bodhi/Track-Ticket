@@ -18,6 +18,9 @@
 - `generator/reference_data.py`: reads stops, bookable coaches and seats from the reference tables
 - `generator/bookings.py`: booking generator with a seat-overlap rule, passenger cancellations (about 10%) and very rare train cancellations, checked by an independent overlap test
 - Notes on the booking simulation and its simplifications in `docs/data_notes.md`
+- `generator/write_raw_bookings.py`: generates bookings and writes them to `raw.bookings`, with a batch id for each run
+- `sql/init/04_quality_tables.sql`: `quality.clean_bookings` (the answer key) and `quality.injection_log` (every injected problem)
+- `generator/mess.py`: injectors for station name variants (5%), mixed date and time formats (8%), coach label variants (4%) and duplicate rows (3%)
 
 ### Fixed
 - Spelling of Kalyan Junction in two timetable CSVs

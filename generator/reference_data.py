@@ -46,6 +46,13 @@ def load_reference(conn):
 
     return stops, coaches, seats_by_type
 
+def load_unreserved_trains(conn):
+    """Trains that have a General (unreserved) coach."""
+    rows = conn.execute(
+        "SELECT DISTINCT train_number FROM reference.coach_positions "
+        "WHERE coach_type = 'General'"
+    )
+    return {r[0] for r in rows}
 
 if __name__ == "__main__":
     with get_connection() as conn:

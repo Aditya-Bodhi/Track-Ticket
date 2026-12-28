@@ -12,6 +12,8 @@ RATE_PER_KM = {
     "Vistadome": Decimal("2.00"),
 }
 RESERVATION_FEE = Decimal("40")
+UNRESERVED_SHARE = 0.15                     # share of tickets that are General, on trains that have one
+UNRESERVED_RATE_PER_KM = Decimal("0.25")    # invented, not a real fare
 
 PASSENGER_CANCEL_RATE = 0.10  # share of bookings cancelled by the passenger
 TRAIN_CANCEL_RATE = 0.005     # share of train runs (one train on one date) cancelled
@@ -61,14 +63,47 @@ def train_cancel_time(rng, cache, train, journey_date, now):
         cache[key] = cancel_at
     return cache[key]
 
+def make_unreserved_booking(rng, journey_date, route, used_pnrs, now):
+    """General ticket: no coach, no seat, no capacity limit, bought on the day of travel."""
+    i = rng.randrange(len(route) - 1)
+    j = rng.randrange(i + 1, len(route))
+    journey_start = datetime.combine(journey_date, time(0, 0))
+    latest = min(journey_start + timedelta(hours=23, minutes=59), now)
+    span = max(int((latest - journey_start).total_seconds() // 60), 0)
+    booked_at = journey_start + timedelta(minutes=rng.randint(0, span))
+    distance = route[j][2] - route[i][2]
+    fare = max((distance * UNRESERVED_RATE_PER_KM).quantize(Decimal("1")), Decimal("5"))
+    return {
+        "pnr": new_pnr(rng, used_pnrs),
+        "train_number": None,  # filled in by the caller
+        "journey_date": journey_date.isoformat(),
+        "boarding_station": route[i][1],
+        "destination_station": route[j][1],
+        "coach": None,
+        "seat": None,
+        "fare": fare,
+        "status": "CONFIRMED",
+        "booked_at": fmt(booked_at),
+        "cancelled_at": None,
+        "ticket_class": "UNRESERVED",
+        "from_seq": route[i][0],
+        "to_seq": route[j][0],
+    }
 
 def make_booking(rng, journey_date, stops, coaches, seats_by_type, occupied,
-                 used_pnrs, run_cancels, now, max_attempts=30):
+                 used_pnrs, run_cancels, now, unreserved_trains=frozenset(),
+                 max_attempts=30):
     """Return one booking, or None if no free seat was found in max_attempts tries."""
     train = rng.choice(sorted(stops))
     route = stops[train]  # [(stop_sequence, station_code, distance_km), ...]
     run_cancel = train_cancel_time(rng, run_cancels, train, journey_date, now)
     journey_start = datetime.combine(journey_date, time(0, 0))
+
+    if (train in unreserved_trains and run_cancel is None
+            and journey_date <= now.date() and rng.random() < UNRESERVED_SHARE):
+        booking = make_unreserved_booking(rng, journey_date, route, used_pnrs, now)
+        booking["train_number"] = train
+        return booking
 
     for _ in range(max_attempts):
         coach_label, coach_type = rng.choice(coaches[train])
@@ -120,6 +155,7 @@ def make_booking(rng, journey_date, stops, coaches, seats_by_type, occupied,
             "status": status,
             "booked_at": fmt(booked_at),
             "cancelled_at": fmt(cancelled_at) if cancelled_at else None,
+            "ticket_class": "RESERVED",
             # internal fields, not written to the raw table
             "from_seq": from_seq,
             "to_seq": to_seq,
@@ -132,6 +168,8 @@ def find_overlaps(bookings):
     one leg between stops, and were both active at the same time."""
     groups = defaultdict(list)
     for b in bookings:
+        if b.get("ticket_class") == "UNRESERVED":
+            continue  # General tickets have no seat, so they can never clash
         groups[(b["train_number"], b["journey_date"], b["coach"], b["seat"])].append(b)
 
     def active_range(b):

@@ -78,6 +78,7 @@ with get_connection() as conn:
         }
         for b in bookings
     ]
+    raw_dicts.sort(key=lambda r: r["booked_at"])  # events arrive in time order, until we break it
     messy_rows, log = inject_all(raw_dicts, rng, aliases)
 
     with conn.cursor() as cur:

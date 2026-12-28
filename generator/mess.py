@@ -59,6 +59,8 @@ def inject_mixed_formats(rows, rng, rate, log):
 def inject_coach_variants(rows, rng, rate, log):
     """Write a coach label such as D1 as D-1, D 1, d1 or D01."""
     for row in rows:
+        if not row["coach"]:
+            continue  # unreserved tickets have no coach
         if rng.random() >= rate:
             continue
         match = re.fullmatch(r"([A-Z]+)(\d+)", row["coach"])

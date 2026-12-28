@@ -5,11 +5,12 @@ from datetime import date, datetime, timedelta
 
 from bookings import find_overlaps, make_booking
 from mess import inject_all, load_aliases
-from reference_data import get_connection, load_reference
+from reference_data import get_connection, load_reference, load_unreserved_trains
 
 RAW_COLUMNS = [
     "pnr", "train_number", "journey_date", "boarding_station", "destination_station",
-    "coach", "seat", "fare", "status", "booked_at", "cancelled_at", "batch_id",
+    "coach", "seat", "fare", "status", "booked_at", "cancelled_at", "ticket_class",
+    "batch_id",
 ]
 
 parser = argparse.ArgumentParser(description="Generate bookings and write them to raw.bookings")
@@ -23,6 +24,7 @@ rng = random.Random(args.seed)
 
 with get_connection() as conn:
     stops, coaches, seats_by_type = load_reference(conn)
+    unreserved_trains = load_unreserved_trains(conn)
     aliases = load_aliases(conn)
 
     occupied = defaultdict(list)
@@ -35,7 +37,7 @@ with get_connection() as conn:
         journey_date = today + timedelta(days=rng.randint(-30, 30))
         booking = make_booking(
             rng, journey_date, stops, coaches, seats_by_type,
-            occupied, used_pnrs, run_cancels, now,
+            occupied, used_pnrs, run_cancels, now, unreserved_trains,
         )
         if booking is None:
             failed += 1
@@ -52,6 +54,7 @@ with get_connection() as conn:
             batch_id, b["pnr"], b["train_number"], b["journey_date"],
             b["boarding_station"], b["destination_station"], b["coach"],
             b["seat"], b["fare"], b["status"], b["booked_at"], b["cancelled_at"],
+            b["ticket_class"],
         )
         for b in bookings
     ]
@@ -65,11 +68,12 @@ with get_connection() as conn:
             "boarding_station": b["boarding_station"],
             "destination_station": b["destination_station"],
             "coach": b["coach"],
-            "seat": str(b["seat"]),
+            "seat": str(b["seat"]) if b["seat"] is not None else None,
             "fare": str(b["fare"]),
             "status": b["status"],
             "booked_at": b["booked_at"],
             "cancelled_at": b["cancelled_at"],
+            "ticket_class": b["ticket_class"],
             "batch_id": batch_id,
         }
         for b in bookings
@@ -80,8 +84,9 @@ with get_connection() as conn:
         cur.executemany(
             "INSERT INTO quality.clean_bookings "
             "(batch_id, pnr, train_number, journey_date, boarding_station, "
-            "destination_station, coach, seat, fare, status, booked_at, cancelled_at) "
-            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            "destination_station, coach, seat, fare, status, booked_at, cancelled_at, "
+            "ticket_class) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             clean_rows,
         )
         cur.executemany(
@@ -96,5 +101,6 @@ with get_connection() as conn:
         )
 
 print(f"Batch {batch_id}: {len(clean_rows)} clean bookings, {len(messy_rows)} raw rows written")
+print(f"Ticket classes: {dict(Counter(b['ticket_class'] for b in bookings))}")
 print(f"Problems injected: {dict(Counter(problem for _, problem, _ in log))}")
 print(f"({failed} bookings could not find a free seat)")

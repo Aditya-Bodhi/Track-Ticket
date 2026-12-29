@@ -122,3 +122,48 @@ One row for every problem the generator injected on purpose.
 | `problem_type` | text | `station_name_variant`, `mixed_time_format`, `coach_label_variant`, `orphan_record`, `duplicate_row` or `out_of_order` |
 | `detail` | text | What changed, for example `coach: D1 -> D-1` |
 | `logged_at` | timestamptz | When the row was logged |
+
+### `raw.running_status`
+Running status as the feed delivers it. Times have no date, and the delay is text.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `raw_id` | bigint, primary key | Row identifier created by the database |
+| `train_number` | text | Train |
+| `run_date` | text | Date the train run started |
+| `station` | text | Station code |
+| `scheduled_time` | text | Scheduled time of day: arrival, or departure at the first stop. Formats vary |
+| `actual_time` | text, optional | Actual time of day, no date. After a midnight crossing it looks earlier than the schedule. Empty for cancelled runs |
+| `delay` | text, optional | Delay as text, such as `RT`, `15 min`, `15` or `+15` |
+| `status` | text | `RAN` or `CANCELLED` |
+| `batch_id` | text | Generator run |
+| `ingested_at` | timestamptz | When the row was loaded |
+
+### `quality.clean_running_status`
+The correct running status, with full timestamps.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `batch_id` | text | Generator run |
+| `train_number` | text | Train |
+| `run_date` | date | Date the train run started |
+| `stop_sequence` | integer | Stop number along the route |
+| `station_code` | text | Station |
+| `scheduled_at` | timestamp | Scheduled arrival (departure at the first stop) |
+| `actual_at` | timestamp, optional | Actual time, on the next date after a midnight crossing |
+| `delay_min` | integer, optional | Delay in minutes (negative means early) |
+| `status` | text | `RAN` or `CANCELLED` |
+
+### `quality.running_injection_log`
+One row for every running status problem injected on purpose.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `log_id` | bigint, primary key | Row identifier |
+| `batch_id` | text | Generator run |
+| `train_number` | text | Train |
+| `run_date` | text | Date of the run |
+| `station` | text | Station |
+| `problem_type` | text | `delay_text_format`, `mixed_time_format` or `midnight_crossing` |
+| `detail` | text | What changed |
+| `logged_at` | timestamptz | When the row was logged |

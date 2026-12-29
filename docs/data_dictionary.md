@@ -84,6 +84,7 @@ Data exactly as the generator writes it, with problems included. Every data colu
 | `status` | text | `CONFIRMED`, `CANCELLED` or `TRAIN_CANCELLED` |
 | `booked_at` | text | When the booking was made |
 | `cancelled_at` | text | When it was cancelled (empty if not) |
+| `ticket_class` | text | `RESERVED` or `UNRESERVED` (General, no coach or seat) |
 | `batch_id` | text | Which generator run produced the row |
 | `ingested_at` | timestamptz | When the row was loaded |
 
@@ -102,12 +103,13 @@ The correct version of every generated booking, with proper types. The pipeline'
 | `journey_date` | date | Date of the journey |
 | `boarding_station` | text | Station code where the passenger gets on |
 | `destination_station` | text | Station code where the passenger gets off |
-| `coach` | text | Coach label |
-| `seat` | integer | Seat number |
+| `coach` | text, optional | Coach label (empty for `UNRESERVED` tickets) |
+| `seat` | integer, optional | Seat number (empty for `UNRESERVED` tickets) |
 | `fare` | numeric(8,2) | Fare in rupees (invented) |
 | `status` | text | `CONFIRMED`, `CANCELLED` or `TRAIN_CANCELLED` |
 | `booked_at` | timestamp | When the booking was made |
 | `cancelled_at` | timestamp, optional | When it was cancelled |
+| `ticket_class` | text | `RESERVED` or `UNRESERVED` |
 
 ### `quality.injection_log`
 One row for every problem the generator injected on purpose.
@@ -117,6 +119,6 @@ One row for every problem the generator injected on purpose.
 | `log_id` | bigint, primary key | Row identifier |
 | `batch_id` | text | Generator run |
 | `pnr` | text | The booking that was damaged |
-| `problem_type` | text | `station_name_variant`, `mixed_time_format`, `coach_label_variant` or `duplicate_row` |
+| `problem_type` | text | `station_name_variant`, `mixed_time_format`, `coach_label_variant`, `orphan_record`, `duplicate_row` or `out_of_order` |
 | `detail` | text | What changed, for example `coach: D1 -> D-1` |
 | `logged_at` | timestamptz | When the row was logged |

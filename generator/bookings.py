@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
+from runs import train_run_cancelled
 from reference_data import get_connection, load_reference
 
 # Invented fare rates (rupees per km) by coach type. These are NOT real IRCTC fares.
@@ -16,8 +17,6 @@ UNRESERVED_SHARE = 0.15                     # share of tickets that are General,
 UNRESERVED_RATE_PER_KM = Decimal("0.25")    # invented, not a real fare
 
 PASSENGER_CANCEL_RATE = 0.10  # share of bookings cancelled by the passenger
-TRAIN_CANCEL_RATE = 0.005     # share of train runs (one train on one date) cancelled
-
 
 def segments_overlap(a_from, a_to, b_from, b_to):
     """Two journeys share track if their stop ranges overlap.
@@ -55,7 +54,7 @@ def train_cancel_time(rng, cache, train, journey_date, now):
     key = (train, journey_date)
     if key not in cache:
         cancel_at = None
-        if rng.random() < TRAIN_CANCEL_RATE:
+        if train_run_cancelled(train, journey_date):
             journey_start = datetime.combine(journey_date, time(0, 0))
             candidate = journey_start - timedelta(hours=rng.randint(6, 72))
             if candidate <= now:  # a future cancellation has not happened yet

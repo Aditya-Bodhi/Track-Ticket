@@ -21,6 +21,10 @@
 - `generator/write_raw_bookings.py`: generates bookings and writes them to `raw.bookings`, with a batch id for each run
 - `sql/init/04_quality_tables.sql`: `quality.clean_bookings` (the answer key) and `quality.injection_log` (every injected problem)
 - `generator/mess.py`: injectors for station name variants (5%), mixed date and time formats (8%), coach label variants (4%) and duplicate rows (3%)
+- Unreserved General tickets (`ticket_class` column): no coach, no seat, no capacity limit, bought on the day of travel
+- `sql/init/05_add_ticket_class.sql`: adds `ticket_class` to `raw.bookings` and `quality.clean_bookings`, and allows empty coach and seat in the answer key
+- Orphan record injector (1%: rows pointing at an unknown train or station) and out-of-order injector (5%) in `generator/mess.py`
+- `docs/troubleshooting.md` with problems met so far
 
 ### Fixed
 - Spelling of Kalyan Junction in two timetable CSVs

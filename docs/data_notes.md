@@ -20,3 +20,7 @@
 - A seat can be sold again for another part of the route, or after a cancellation, but never twice for the same leg at the same time.
 - Booking times are simplified: bookings happen between 30 days before the journey and 2 hours before midnight of the journey day.
 - Train and date choices are uniformly random, with no weekend or holiday peaks.
+- General (unreserved) tickets have no coach and no seat, and any number of people can hold one for the same train, date and segment. They are only generated for journeys up to today, on trains that have a General coach, at about 15% of tickets on those trains. Their fares are invented (0.25 per km, minimum 5).
+- Injected problems and their target rates: station name variants 5%, mixed date and time formats 8%, coach label variants 4%, orphan records 1%, duplicate rows 3%, out-of-order rows 5%.
+- Orphan rows are extra rows that are not in `quality.clean_bookings`, so a correct pipeline must reject all of them.
+- Raw rows are sorted by `booked_at` before the problems are injected, so any row out of order is an injected one.

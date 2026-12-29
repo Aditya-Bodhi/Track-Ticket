@@ -25,9 +25,17 @@
 - `sql/init/05_add_ticket_class.sql`: adds `ticket_class` to `raw.bookings` and `quality.clean_bookings`, and allows empty coach and seat in the answer key
 - Orphan record injector (1%: rows pointing at an unknown train or station) and out-of-order injector (5%) in `generator/mess.py`
 - `docs/troubleshooting.md` with problems met so far
+- `sql/init/06_running_status_tables.sql`: `raw.running_status`, `quality.clean_running_status` and `quality.running_injection_log`
+- `generator/runs.py`: one shared rule for which train runs are cancelled (0.5%), used by bookings and running status
+- `generator/running_status.py`: delays around each stop's average, with occasional disruptions carried on to later stops
+- `generator/mess_running.py`: delay as text, mixed time formats, and logging of midnight crossings
+- `generator/write_raw_running_status.py`: writes 90 days of running status to the raw table, the answer key and the log
 
 ### Fixed
 - Spelling of Kalyan Junction in two timetable CSVs
 
 ### Known issues
 - The `sql/init` mount in `docker-compose.yml` is disabled, because it made container creation hang on a Windows folder. SQL files are loaded by hand for now.
+
+### Chnaged 
+- Booking generator now uses the shared train run cancellation rule

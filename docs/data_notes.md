@@ -24,3 +24,8 @@
 - Injected problems and their target rates: station name variants 5%, mixed date and time formats 8%, coach label variants 4%, orphan records 1%, duplicate rows 3%, out-of-order rows 5%.
 - Orphan rows are extra rows that are not in `quality.clean_bookings`, so a correct pipeline must reject all of them.
 - Raw rows are sorted by `booked_at` before the problems are injected, so any row out of order is an injected one.
+- Running status covers the last 90 days up to yesterday, for every train every day. The delay at each stop is random around that stop's average from the timetable (the train's mean if the stop has none), and never more than 3 minutes early. About 5% of runs have a disruption that adds 30 to 300 minutes from a random stop onwards.
+- The raw feed keeps only the time of day. After a midnight crossing, `actual_time` looks earlier than `scheduled_time`, and the pipeline has to restore the date using the stop order and the delay. Crossings are not random: they happen whenever a delay carries a late arrival past 00:00 (seen on 22106 and 12128).
+- In 30% of rows the delay is written as text: `RT` (right time, 0), `N min`, `N mins` or `+N`.
+- Cancelled train runs (0.5%) are decided by a fixed rule shared with bookings, so both feeds agree on which runs were cancelled. Cancelled runs have no actual times.
+- Station name variants are not injected into running status. Stations are always codes.

@@ -70,3 +70,12 @@ The database is exposed on port 5433, so it doesn't clash with a local PostgreSQ
 ## Data notes
 
 Sources, fixes and known issues in the reference data are in [docs/data_notes.md](docs/data_notes.md).
+
+## Generating data
+
+With the database running and the reference data loaded:
+
+    python generator/write_raw_bookings.py
+    python generator/write_raw_running_status.py
+
+Empty the raw, clean and log tables before a new run (see docs/troubleshooting.md).

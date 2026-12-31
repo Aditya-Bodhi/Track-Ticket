@@ -30,6 +30,11 @@
 - `generator/running_status.py`: delays around each stop's average, with occasional disruptions carried on to later stops
 - `generator/mess_running.py`: delay as text, mixed time formats, and logging of midnight crossings
 - `generator/write_raw_running_status.py`: writes 90 days of running status to the raw table, the answer key and the log
+- MIT `LICENSE`
+- `docs/architecture.md` with the data flow and the schemas
+- `docs/data_problems.md`: table of the injected data problems, their rates and what the pipeline must do
+- README sections on the data flow and on generating data
+- `pytest.ini` and the first tests in `tests/test_segments.py` for the seat overlap rules
 
 ### Fixed
 - Spelling of Kalyan Junction in two timetable CSVs

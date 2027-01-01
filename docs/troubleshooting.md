@@ -47,3 +47,17 @@ Re-enable the mount after moving the project into the Linux filesystem (Ubuntu o
 ```powershell
 docker compose exec postgres psql -U track_ticket -d track_ticket -c "TRUNCATE raw.bookings, quality.clean_bookings, quality.injection_log;"
 ```
+
+## `pip install dbt-postgres` fails with "certificate has expired"
+
+**Symptom:** the install stops with `dbt-core-experimental-parser` and `CERTIFICATE_VERIFY_FAILED`.
+
+**Cause (not fully confirmed):** that package downloads a file from GitHub while it installs, and Python rejected the certificate.
+
+**Fix:** point Python at the certificate list from the `certifi` package, for that terminal window only:
+
+```powershell
+pip install certifi
+$env:SSL_CERT_FILE = (python -c "import certifi; print(certifi.where())")
+pip install "dbt-core>=1.12,<1.13" dbt-postgres
+```

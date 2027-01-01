@@ -35,6 +35,11 @@
 - `docs/data_problems.md`: table of the injected data problems, their rates and what the pipeline must do
 - README sections on the data flow and on generating data
 - `pytest.ini` and the first tests in `tests/test_segments.py` for the seat overlap rules
+- dbt project in `dbt/` (dbt-core 1.12, Postgres adapter): `dbt_project.yml` and `profiles.yml` reading the database settings from environment variables
+- dbt sources for the raw and reference tables (`dbt/models/staging/sources.yml`)
+- dbt macros `parse_date` and `parse_timestamp` that turn the mixed date formats into real dates (unparseable values become NULL)
+- `stg_bookings` staging model: typed columns for `raw.bookings`, with station and coach still uncleaned
+- dbt and its dependencies in `requirements.txt`
 
 ### Fixed
 - Spelling of Kalyan Junction in two timetable CSVs

@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: bookings
+      - name: running_status
+
+  - name: reference
+    schema: reference
+    tables:
+      - name: trains
+      - name: stations
+      - name: station_aliases
+      - name: train_stops
+      - name: coach_types
+      - name: coach_positions
+      - name: seats

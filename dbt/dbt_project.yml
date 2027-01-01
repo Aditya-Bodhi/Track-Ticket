@@ -1,0 +1,10 @@
+name: track_ticket
+version: "1.0.0"
+config-version: 2
+profile: track_ticket
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]

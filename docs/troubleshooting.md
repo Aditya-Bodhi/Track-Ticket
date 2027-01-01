@@ -61,3 +61,25 @@ pip install certifi
 $env:SSL_CERT_FILE = (python -c "import certifi; print(certifi.where())")
 pip install "dbt-core>=1.12,<1.13" dbt-postgres
 ```
+
+## `Mount denied ... is inside the WSL distro` (Docker VMM)
+
+**Symptom:** `docker compose up -d` from a project in Ubuntu fails with `Mount denied` and a message about Docker VMM.
+
+**Cause:** Docker Desktop was using the Docker VMM backend, which can only mount folders from Windows drives.
+
+**Fix:** in Docker Desktop settings, set "Choose Virtual Machine Manager (VMM)" to WSL 2, then Apply and restart the engine.
+
+## `The command 'docker' could not be found in this WSL 2 distro`
+
+**Symptom:** `docker compose ...` in an Ubuntu terminal prints this message, even though Docker works in PowerShell. Note that `docker --version` still works there, because a placeholder answers it, so it proves nothing.
+
+**Status:** not solved. Restarting Docker Desktop and running `wsl --shutdown` did not fix it, and this version of Docker Desktop has no per-distro switch. Turning off Resource saver is untested. The project currently runs from the Windows folder.
+
+## Database is empty after changing Docker Desktop settings
+
+**Symptom:** after switching the Docker Desktop backend, `docker compose up -d` printed `Volume ... Created` and the database had no tables.
+
+**Cause (probable):** a new, empty volume was created, so the old one was no longer used.
+
+**Fix:** rebuild the structure by running every file in `sql/init` in order, then run the loader scripts and the two generator scripts again.

@@ -15,7 +15,6 @@ def test_touching_segments_do_not_clash():
 def test_separate_segments_do_not_clash():
     assert not segments_overlap(1, 2, 5, 6)
 
-
 def test_overlapping_periods_clash():
     assert times_overlap(
         datetime(2026, 12, 1, 10), datetime(2026, 12, 1, 12),
